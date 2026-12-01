@@ -55,16 +55,11 @@ export const HeroSection = () => {
             {/* Glowing border ring */}
             <div className="absolute inset-0 rounded-full bg-gradient-to-r from-[#3fae2a] via-[#00c6a7] to-[#3fae2a] opacity-70 blur-[6px] group-hover:opacity-100 transition-opacity duration-500" />
             <div className="relative inline-flex items-center gap-3 bg-white border border-[#c8edc2] px-6 py-3 rounded-full shadow-md">
-              {/* Pulsing green dot */}
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#3fae2a] opacity-75" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#3fae2a]" />
-              </span>
               <span
                 className="font-bold text-[15px] md:text-[16px] tracking-wide"
                 style={{ background: "linear-gradient(90deg, #0f4a2c 0%, #3fae2a 50%, #00c6a7 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}
               >
-                ✦ An AI-powered Customer Support platform
+                An AI-powered Customer Support platform
               </span>
             </div>
           </div>

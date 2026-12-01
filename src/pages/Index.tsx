@@ -70,10 +70,13 @@ const Home = () => {
             <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start mb-20">
               <FloatIn>
                 <div className="section-label mb-6">Platform</div>
-                <h2 className="font-display text-3xl sm:text-4xl md:text-[40px] lg:text-[44px] font-bold text-slate-900 mb-6 leading-tight">
+                <h2
+                  className="font-display text-3xl sm:text-4xl md:text-[40px] lg:text-[44px] font-bold text-slate-900 mb-6"
+                  style={{ lineHeight: "1.08" }}
+                >
                   One Platform — Brings your Customers from multiple channels
                 </h2>
-                <p className="text-xl md:text-2xl text-slate-900 leading-relaxed mb-10">
+                <p className="text-xl md:text-2xl text-slate-900 leading-relaxed text-justify mb-10">
                   Whether it's email, chat, Voice, WhatsApp or Instagram — HelpDude meets your customers on their terms,
                   in their language. Every conversation feels personal and has full context while hand-off to human expert.
                 </p>
@@ -259,21 +262,21 @@ const Home = () => {
                       style={{ fontFamily: "'Inter', sans-serif" }}
                     >
                       <div className="mb-5">
-                        <h2 className="text-xl font-bold text-[#0f284e] sm:text-2xl">
-                          <span className="inline-block tracking-[0.04em]">HelpDude</span>
+                        <h2 className="text-4xl font-extrabold tracking-[-0.04em] text-[#0f284e] sm:text-5xl md:text-[48px]" style={{ lineHeight: "1" }}>
+                          HelpDude
                         </h2>
                         <p className="mt-2 text-sm leading-relaxed tracking-normal text-slate-700 sm:text-base">
                           Let AI handle what it can. Let your experts handle what matters. No guesses.
                         </p>
                       </div>
 
-                      <h3 className="mb-8 text-left text-2xl font-semibold leading-[1.35] tracking-[-0.76px] text-[#172b45] sm:text-3xl md:text-[30px]">
+                      <h3 className="mb-8 text-justify text-2xl font-semibold leading-[1.35] tracking-[-0.76px] text-[#172b45] sm:text-3xl md:text-[30px]">
                         Reduce customer support costs, resolve issues faster, and deliver consistent customer experiences across channels and languages —{" "}
-                        <span className="mt-2 block text-[#263b55]">
+                        <span className="text-[#263b55]">
                           with AI that knows when to{" "}
-                          <span className="font-semibold text-[#166534]">automate</span>{" "}
+                          <span className="font-semibold text-[#22a84a]">automate</span>{" "}
                           and when to bring in a{" "}
-                          <span className="font-semibold text-[#0057b8]">human.</span>
+                          <span className="font-semibold text-[#0068ff]">human.</span>
                         </span>
                       </h3>
 
