@@ -1,5 +1,6 @@
 import { useState, useRef, lazy, Suspense } from "react";
 import { toast } from "sonner";
+import { ShieldCheck } from "lucide-react";
 
 const RequestDemoDialog = lazy(() => import("@/components/RequestDemoDialog"));
 
@@ -68,28 +69,22 @@ export const HeroSection = () => {
             </div>
           </div>
 
-          <h1 
-            className="text-[32px] sm:text-[42px] md:text-[48px] lg:text-[54px] leading-[1.15] mb-5 font-sans tracking-[-0.5px] text-[#10284a] max-w-[1250px] mx-auto"
-            style={{ fontWeight: 600, fontFamily: "'Inter', sans-serif", letterSpacing: '-0.76px' }}
+          <h1
+            className="mx-auto mb-5 max-w-[1250px] font-sans text-[32px] font-bold leading-[1.15] tracking-[-0.76px] text-[#10284a] sm:text-[42px] md:text-[48px] lg:text-[54px]"
+            style={{ fontWeight: 700, fontFamily: "'Inter', sans-serif", letterSpacing: "-0.76px" }}
           >
-            Making the customer <em className="not-italic text-[#3fae2a]" style={{ fontWeight: 600 }}>support effortless</em><br className="hidden md:block" /> for the customers and support teams.
+            Making the customer <em className="not-italic text-[#287d20]">support effortless</em><br className="hidden md:block" /> for the customers and support teams.
           </h1>
 
-          <p className="text-[#6b7a90] text-[17px] sm:text-[18px] md:text-[20px] leading-[1.6] mb-3 max-w-[1100px] mx-auto md:whitespace-nowrap">
+          <p className="mx-auto mb-3 max-w-4xl font-sans text-[17px] leading-[1.6] text-[#475569] sm:text-[18px] md:text-[20px]">
             HelpDude help you deliver a consistent customer experiences across channels & languages.
           </p>
 
-          <p className="text-[#334155] text-[16px] md:text-[18px] mb-8 max-w-[750px] mx-auto font-normal">
+          <p className="mx-auto mb-8 max-w-[750px] font-sans text-center text-[16px] font-normal leading-relaxed text-[#334155] md:text-[18px]">
             An AI that knows when to{" "}
-            <span className="relative inline-block font-semibold text-[#1e8e3e] px-1">
-              <span className="absolute inset-0 bg-emerald-400/25 blur-md rounded-full -z-10 scale-125 pointer-events-none"></span>
-              automate
-            </span>{" "}
+            <span className="inline-block px-1 font-semibold text-[#166534]">automate</span>{" "}
             and when to bring in a{" "}
-            <span className="relative inline-block font-semibold text-[#0077ff] px-1">
-              <span className="absolute inset-0 bg-sky-400/30 blur-md rounded-full -z-10 scale-125 pointer-events-none"></span>
-              human.
-            </span>
+            <span className="inline-block px-1 font-semibold text-[#0057b8]">human.</span>
           </p>
 
           {/* Form container */}
@@ -131,8 +126,9 @@ export const HeroSection = () => {
               </button>
             </form>
 
-            <div className="flex items-center justify-center gap-2.5 my-4 text-[14px] md:text-[15px] text-[#10284a] font-normal">
-              <span>🛡</span> 14-day free trial. No credit card required.
+            <div className="my-4 flex items-center justify-center gap-2.5 text-[14px] font-normal text-[#10284a] md:text-[15px]">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-[#3fae2a]" aria-hidden="true" />
+              <span>14-day free trial. No credit card required.</span>
             </div>
 
             <div className="flex justify-center">
@@ -146,7 +142,7 @@ export const HeroSection = () => {
             </div>
           </div>
 
-          <p className="text-[#6b7a90] text-[15px] mt-5 text-center mx-auto">
+          <p className="text-slate-900 text-[15px] mt-5 text-center mx-auto">
             Explore a smarter way to support your customers.
           </p>
         </div>

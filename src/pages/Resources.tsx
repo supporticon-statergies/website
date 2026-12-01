@@ -39,7 +39,7 @@ const EventsView = () => {
         Empowering customers to{" "}
         <span className="text-green-600">learn and grow</span> together
       </h2>
-      <p className="text-lg text-slate-600 leading-relaxed max-w-3xl mx-auto">
+      <p className="text-lg text-slate-900 leading-relaxed max-w-3xl mx-auto">
         At events we showcase the success stories of our customers, and bring
         digital transformation & service experience leaders together.
       </p>
@@ -56,7 +56,7 @@ const EventsView = () => {
             <h3 className="text-2xl font-bold mb-6 text-slate-900">
               ✅ Past Events
             </h3>
-            <p className="text-slate-600 font-medium text-lg mb-4">
+            <p className="text-slate-900 font-medium text-lg mb-4">
               SupportIcon HackFest 2025
             </p>
             <p className="text-slate-500 text-sm">
@@ -75,7 +75,7 @@ const EventsView = () => {
             <h3 className="text-2xl font-bold mb-6 text-slate-900">
               📅 Upcoming Events
             </h3>
-            <p className="text-slate-600 font-medium text-lg">
+            <p className="text-slate-900 font-medium text-lg">
               Stay tuned! We'll be announcing new events and webinars soon.
             </p>
           </div>
@@ -92,7 +92,7 @@ const EventsView = () => {
               🚀 SupportIcon HackFest 2025
             </h4>
 
-            <p className="text-lg text-slate-700 mb-6 leading-relaxed">
+            <p className="text-lg text-slate-900 mb-6 leading-relaxed">
               A 2-Day Intensive Development Sprint, where students and early
               career builders got hands on with real ticketing system software
               development, from first idea to market ready pitch.
@@ -102,7 +102,7 @@ const EventsView = () => {
               <h5 className="font-semibold text-slate-900 mb-4">
                 Event Details
               </h5>
-              <ul className="space-y-2 text-slate-700 text-sm">
+              <ul className="space-y-2 text-slate-900 text-sm">
                 <li>
                   <strong>Date:</strong> October 31 to November 1, 2025
                 </li>
@@ -119,7 +119,7 @@ const EventsView = () => {
             <h5 className="text-xl font-bold mb-4 text-slate-900">
               Not Your Traditional Hackathon
             </h5>
-            <p className="text-slate-700 mb-6 leading-relaxed">
+            <p className="text-slate-900 mb-6 leading-relaxed">
               Most hackathons end at 'build something cool'. HackFest 2025 took
               participants further, applying the same industrial standards used
               to build the best ticketing system products in the market.
@@ -246,12 +246,12 @@ const BlogCard = ({
             </div>
 
             {/* Title */}
-            <h3 className="font-bold text-slate-800 text-sm leading-snug mb-2 line-clamp-2 transition-colors duration-300">
+            <h3 className="font-bold text-slate-900 text-sm leading-snug mb-2 line-clamp-2 transition-colors duration-300">
               {article.title}
             </h3>
 
             {/* Excerpt */}
-            <p className="text-slate-500 text-[11px] line-clamp-3 flex-1 leading-relaxed">
+            <p className="text-slate-900 text-[11px] line-clamp-3 flex-1 leading-relaxed">
               {article.excerpt}
             </p>
 
@@ -315,7 +315,7 @@ const Resources = () => {
             <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-extrabold text-slate-900 mb-6 tracking-tight">
               Resource Hub
             </h1>
-            <p className="text-xl text-slate-500 max-w-2xl lg:max-w-none mx-auto lg:mx-0 leading-relaxed">
+            <p className="text-xl text-slate-900 max-w-2xl lg:max-w-none mx-auto lg:mx-0 leading-relaxed">
               Workflows, AI best practices, and stories from the frontlines of
               support engineering.
             </p>
@@ -354,7 +354,7 @@ const Resources = () => {
             <h2 className="text-3xl font-bold text-slate-900 mb-4">
               Download Our Sources
             </h2>
-            <p className="text-lg text-slate-500 mb-8 max-w-xl mx-auto">
+            <p className="text-lg text-slate-900 mb-8 max-w-xl mx-auto">
               In depth playbooks crafted for support teams, download and share
               with your crew.
             </p>
@@ -374,7 +374,7 @@ const Resources = () => {
               <h2 className="text-3xl font-bold text-slate-900 mb-3">
                 Watch &amp; Learn
               </h2>
-              <p className="text-slate-500">
+              <p className="text-slate-900">
                 See Supporticon in action, product walkthroughs, demos, and
                 insights.
               </p>
@@ -409,7 +409,7 @@ const Resources = () => {
                 <h3 className="text-xl font-bold text-slate-900 mb-2">
                   Supporticon, See It in Action
                 </h3>
-                <p className="text-slate-500 text-sm leading-relaxed">
+                <p className="text-slate-900 text-sm leading-relaxed">
                   Watch how Supporticon empowers support engineers to find
                   answers instantly, resolve tickets faster, and eliminate
                   burnout, all from one unified AI powered platform.

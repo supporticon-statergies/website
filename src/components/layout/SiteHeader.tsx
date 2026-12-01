@@ -430,7 +430,7 @@ export const SiteHeader = () => {
 
       {/* ── Header ────────────────────────────────────────────────────── */}
       <header 
-        className="fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-[0_1px_4px_rgba(0,0,0,0.02)] transition-colors duration-300"
+        className="fixed top-0 inset-x-0 z-50 bg-black border-b border-white/10 shadow-[0_1px_4px_rgba(0,0,0,0.02)] transition-colors duration-300"
         onMouseEnter={cancelCloseTimeout}
         onMouseLeave={startCloseTimeout}
       >
@@ -438,7 +438,7 @@ export const SiteHeader = () => {
         <div
           className={`mx-auto transition-all duration-500 ease-out relative ${
             scrolled
-              ? "max-w-[calc(100%-1rem)] lg:max-w-5xl my-1 rounded-2xl bg-white shadow-[0_4px_24px_rgba(0,0,0,0.06)] border border-slate-100"
+              ? "max-w-[calc(100%-1rem)] lg:max-w-7xl my-1 rounded-2xl bg-black shadow-[0_4px_24px_rgba(0,0,0,0.06)] border border-white/15"
               : "max-w-7xl my-0 rounded-none bg-transparent shadow-none border-transparent"
           }`}
         >
@@ -494,19 +494,22 @@ export const SiteHeader = () => {
                     onClick={() => {
                       setActiveMenu(null);
                       activeMenuRef.current = null;
+                      if (isItemActive(n.to)) {
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                      }
                     }}
                     className={({ isActive }) =>
                       `relative z-10 flex items-center gap-1.5 px-4 py-1.5 text-[14px] tracking-tight rounded-full transition-all duration-200 ${
                         isActive || active
                           ? "text-[#439219] bg-[#eaf7d6] font-semibold"
-                          : "text-[#10284a] font-medium hover:text-[#439219] hover:bg-[#eaf7d6]/40 active:text-[#439219]"
+                          : "text-white font-medium hover:bg-white/10 active:text-[#93D152]"
                       }`
                     }
                   >
                     <span>{n.label}</span>
                     {n.subItems && (
                       <ChevronDown className={`w-3 h-3 opacity-70 transition-transform duration-200 ${
-                        active || activeMenu === n.label.toLowerCase() ? "rotate-180 text-[#439219] opacity-100" : "group-hover:text-[#439219] group-hover:opacity-100"
+                        active || activeMenu === n.label.toLowerCase() ? "rotate-180 text-[#439219] opacity-100" : "group-hover:opacity-100"
                       }`} />
                     )}
                   </NavLink>
@@ -516,7 +519,7 @@ export const SiteHeader = () => {
                     {hoveredPath === n.to && !active && (
                       <motion.div
                         layoutId="nav-pill"
-                        className="absolute inset-0 bg-[#eaf7d6]/50 rounded-full -z-[1]"
+                        className="absolute inset-0 bg-white/10 rounded-full -z-[1]"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
@@ -536,7 +539,7 @@ export const SiteHeader = () => {
             <Button
               variant="ghost"
               size="sm"
-              className="md:hidden rounded-full w-10 h-10 p-0 hover:bg-slate-100"
+              className="md:hidden rounded-full w-10 h-10 p-0 text-white hover:bg-white/10 hover:text-white"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle menu"
             >
@@ -598,10 +601,10 @@ export const SiteHeader = () => {
                   variant="hero"
                   size="sm"
                   aria-label="Start Free Trial"
-                  className="rounded-full px-6 py-2 font-bold bg-[#7cc339] hover:bg-[#72b533] text-white text-xs shadow-[0_2px_10px_rgba(124,195,57,0.3)] hover:scale-[1.03] transition-all duration-300"
+                  className="rounded-full px-6 py-2 font-bold bg-[#0f4a2c] hover:bg-[#155e39] text-white text-xs shadow-[0_2px_10px_rgba(15,74,44,0.3)] hover:scale-[1.03] transition-all duration-300"
                   onClick={() => window.open("https://helpdude-ai.supporticon.com/", "_blank")}
                 >
-                  Start Free Trial
+                  Start{"\u00a0"}Free Trial
                 </Button>
               </div>
             )}
@@ -654,7 +657,7 @@ export const SiteHeader = () => {
                         className={`flex w-full items-center justify-between py-3 px-4 text-[15px] font-semibold rounded-2xl transition-all duration-200 text-left ${
                           isItemActive(n.to) || mobileExpandedMenu === n.label.toLowerCase()
                             ? "text-[#93D152] bg-[#93D152]/15 font-bold"
-                            : "text-slate-600 hover:text-[#93D152] hover:bg-[#93D152]/10 active:text-[#93D152]"
+                            : "text-black hover:text-black hover:bg-[#93D152]/10 active:text-black"
                         }`}
                       >
                         <span>{n.label}</span>
@@ -670,10 +673,15 @@ export const SiteHeader = () => {
                           `flex items-center gap-3 py-3 px-4 text-[15px] font-semibold rounded-2xl transition-all duration-200 ${
                             isActive || isItemActive(n.to)
                               ? "text-[#93D152] bg-[#93D152]/15 font-bold"
-                              : "text-slate-600 hover:text-[#93D152] hover:bg-[#93D152]/10 active:text-[#93D152]"
+                              : "text-black hover:text-black hover:bg-[#93D152]/10 active:text-black"
                           }`
                         }
-                        onClick={() => setMobileMenuOpen(false)}
+                        onClick={() => {
+                          setMobileMenuOpen(false);
+                          if (isItemActive(n.to)) {
+                            window.scrollTo({ top: 0, behavior: "smooth" });
+                          }
+                        }}
                       >
                         {n.label}
                       </NavLink>
@@ -690,7 +698,7 @@ export const SiteHeader = () => {
                               className={`flex items-center gap-2.5 py-2 px-3 text-sm rounded-xl transition-all duration-150 ${
                                 subActive
                                   ? "text-[#93D152] bg-[#93D152]/15 font-semibold"
-                                  : "text-slate-500 hover:text-[#93D152] hover:bg-[#93D152]/10"
+                                  : "text-black hover:text-black hover:bg-[#93D152]/10"
                               }`}
                               onClick={() => {
                                 setMobileMenuOpen(false);
@@ -741,13 +749,13 @@ export const SiteHeader = () => {
                       <Button
                         variant="hero"
                         size="sm"
-                        className="w-full rounded-full font-bold btn-glow"
+                        className="w-full rounded-full bg-[#0f4a2c] font-bold text-white hover:bg-[#155e39] btn-glow"
                         onClick={() => {
                           setMobileMenuOpen(false);
                           window.open("https://helpdude-ai.supporticon.com/", "_blank");
                         }}
                       >
-                        Start Free Trial
+                        Start{"\u00a0"}Free Trial
                       </Button>
                     </div>
                   )}

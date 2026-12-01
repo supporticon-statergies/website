@@ -1,66 +1,51 @@
 import { useState, useEffect, lazy, Suspense, useCallback } from "react";
-import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { useNavigate } from "react-router-dom";
 import { X } from "lucide-react";
 
 const RequestDemoDialog = lazy(() => import("@/components/RequestDemoDialog"));
 
 interface PromoTemplate {
-  id: number;
-  file: string;
   title: string;
-  alt: string;
+  description: string;
+  question: string;
   primaryLabel: string;
   secondaryLabel: string;
   secondaryAction: "features" | "close";
-  primaryBounds: { left: string; top: string; width: string; height: string };
-  secondaryBounds: { left: string; top: string; width: string; height: string };
 }
 
 const TEMPLATES: PromoTemplate[] = [
   {
-    id: 1,
-    file: "Template-1.png",
     title: "Discover what HelpDude can do for your team",
-    alt: "Discover what HelpDude can do for your team - HelpDude AI Features",
+    description: "You’re exploring HelpDude! Discover how our AI-powered features can simplify customer support, automate repetitive tickets, and help your team work smarter.",
+    question: "Would you like to see how it works for your business?",
     primaryLabel: "Book a Demo",
     secondaryLabel: "Explore Features",
     secondaryAction: "features",
-    primaryBounds: { left: "5.5%", top: "79.8%", width: "25.5%", height: "11.8%" },
-    secondaryBounds: { left: "34.1%", top: "79.8%", width: "31.5%", height: "11.8%" },
   },
   {
-    id: 2,
-    file: "Template-2.png",
     title: "Still handling tickets manually?",
-    alt: "Still handling tickets manually? - HelpDude Autopilot and Copilot",
+    description: "HelpDude’s Autopilot can automatically resolve eligible repetitive tickets, while Copilot assists your support engineers with responses.",
+    question: "Want to see how much manual work your team could reduce?",
     primaryLabel: "See It in Action",
     secondaryLabel: "Maybe Later",
     secondaryAction: "close",
-    primaryBounds: { left: "5.8%", top: "79.6%", width: "27.8%", height: "11.5%" },
-    secondaryBounds: { left: "36.6%", top: "79.6%", width: "25.0%", height: "11.5%" },
   },
   {
-    id: 3,
-    file: "Template-3.png",
     title: "Too many channels, one support team?",
-    alt: "Too many channels, one support team? - HelpDude Omnichannel Support",
+    description: "Manage customer queries from email, WhatsApp, your portal, and web chat with HelpDude.",
+    question: "Curious how all your support channels can work together?",
     primaryLabel: "Book a Demo",
     secondaryLabel: "Maybe Later",
     secondaryAction: "close",
-    primaryBounds: { left: "5.2%", top: "79.9%", width: "27.9%", height: "11.4%" },
-    secondaryBounds: { left: "36.2%", top: "79.9%", width: "25.1%", height: "11.4%" },
   },
   {
-    id: 4,
-    file: "Template-4.png",
     title: "Could HelpDude be the right fit for your company?",
-    alt: "Could HelpDude be the right fit for your company? - HelpDude AI Support",
+    description: "Every support team is different. Let’s explore how HelpDude can fit your workflow, ticket volume, and customer-support goals.",
+    question: "Would you like a personalized walkthrough?",
     primaryLabel: "Schedule a Demo",
     secondaryLabel: "Keep Exploring",
     secondaryAction: "close",
-    primaryBounds: { left: "5.0%", top: "79.7%", width: "31.3%", height: "11.4%" },
-    secondaryBounds: { left: "39.3%", top: "79.7%", width: "28.7%", height: "11.4%" },
   },
 ];
 
@@ -181,31 +166,6 @@ export function PromoModal() {
     }
   }, [currentTemplate, navigate]);
 
-  const [imageSrc, setImageSrc] = useState<string>(() => getAssetUrl(currentTemplate.file));
-  const [fallbackAttempt, setFallbackAttempt] = useState(0);
-
-  useEffect(() => {
-    setImageSrc(getAssetUrl(currentTemplate.file));
-    setFallbackAttempt(0);
-  }, [currentIndex]);
-
-  const handleImageError = () => {
-    const clean = currentTemplate.file.replace(/^\//, "");
-    const fallbacks = [
-      `/${clean}`,
-      `/website/${clean}`,
-      `./${clean}`,
-      `${import.meta.env.BASE_URL || "/"}${clean}`,
-    ];
-
-    if (fallbackAttempt < fallbacks.length) {
-      const nextUrl = fallbacks[fallbackAttempt];
-      console.warn(`[PromoModal] Image failed to load, attempting fallback ${fallbackAttempt + 1}: ${nextUrl}`);
-      setFallbackAttempt((prev) => prev + 1);
-      setImageSrc(nextUrl);
-    }
-  };
-
   return (
     <>
       <Dialog
@@ -214,70 +174,57 @@ export function PromoModal() {
           if (!open) handleClose();
         }}
       >
-        <DialogContent className="max-w-[94vw] sm:max-w-2xl md:max-w-[680px] p-0 overflow-hidden bg-transparent border-0 shadow-none focus-visible:outline-none">
-          <DialogTitle className="sr-only">
-            {currentTemplate.title} - Book a Demo with HelpDude
-          </DialogTitle>
-
-          <div className="relative flex flex-col items-center">
-            {/* Template Card Showcase */}
-            <div className="relative w-full rounded-2xl overflow-hidden shadow-2xl group select-none bg-white">
-              {/* Close (X) button on top right of the card */}
-              <button
-                onClick={handleClose}
-                className="absolute top-3 right-3 z-30 w-9 h-9 rounded-full bg-slate-900/80 hover:bg-slate-950 text-white flex items-center justify-center backdrop-blur-md shadow-lg transition-transform hover:scale-105 cursor-pointer"
-                aria-label="Close"
-              >
-                <X className="w-4 h-4" />
-              </button>
-
-              {/* Template Graphic & Hotspot Container */}
-              <div className="relative w-full">
-                <img
-                  src={imageSrc}
-                  alt={currentTemplate.alt}
-                  onError={handleImageError}
-                  className="w-full h-auto block rounded-2xl select-none"
-                  loading="eager"
-                  draggable={false}
-                />
-
-                {/* Primary CTA (Book a Demo / See It in Action / Schedule a Demo) */}
-                <button
-                  type="button"
-                  id="promo-primary-btn"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleBookDemo();
-                  }}
-                  style={{
-                    left: currentTemplate.primaryBounds.left,
-                    top: currentTemplate.primaryBounds.top,
-                    width: currentTemplate.primaryBounds.width,
-                    height: currentTemplate.primaryBounds.height,
-                  }}
-                  className="absolute rounded-xl cursor-pointer bg-transparent hover:bg-white/10 active:scale-[0.98] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 z-20"
-                  aria-label={currentTemplate.primaryLabel}
-                  title={currentTemplate.primaryLabel}
-                />
-
-                {/* Secondary CTA (Explore Features / Maybe Later / Keep Exploring) */}
-                <button
-                  type="button"
-                  id="promo-secondary-btn"
-                  onClick={handleSecondaryClick}
-                  style={{
-                    left: currentTemplate.secondaryBounds.left,
-                    top: currentTemplate.secondaryBounds.top,
-                    width: currentTemplate.secondaryBounds.width,
-                    height: currentTemplate.secondaryBounds.height,
-                  }}
-                  className="absolute rounded-xl cursor-pointer bg-transparent hover:bg-slate-900/5 active:scale-[0.98] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 z-20"
-                  aria-label={currentTemplate.secondaryLabel}
-                  title={currentTemplate.secondaryLabel}
-                />
-              </div>
+        <DialogContent className="block max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-[560px] overflow-y-auto rounded-2xl border-slate-200 bg-gradient-to-br from-white to-slate-100 p-5 text-left font-normal tracking-normal text-slate-900 shadow-2xl ![font-family:'Inter',sans-serif] sm:rounded-2xl sm:p-8">
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <img
+                src={getAssetUrl("helpdude_rotatingwheel_logo.png")}
+                alt=""
+                width={48}
+                height={40}
+                className="h-10 w-12 shrink-0 object-contain"
+              />
+              <span className="text-2xl font-bold leading-none tracking-normal text-[#101e49]">HelpDude</span>
             </div>
+            <DialogClose
+              type="button"
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-slate-600 transition-colors hover:bg-slate-200 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+              aria-label="Close"
+            >
+              <X className="h-5 w-5" />
+            </DialogClose>
+          </div>
+
+          <div className="space-y-3">
+            <DialogTitle className="!tracking-[-0.02em] text-2xl font-bold leading-[1.15] text-[#101e49] sm:text-3xl">
+              {currentTemplate.title}
+            </DialogTitle>
+
+            <DialogDescription className="space-y-4 text-base leading-relaxed text-slate-700 sm:text-lg" asChild>
+              <div>
+                <p>{currentTemplate.description}</p>
+                <p className="font-semibold leading-snug text-slate-900">{currentTemplate.question}</p>
+              </div>
+            </DialogDescription>
+          </div>
+
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <button
+              type="button"
+              id="promo-primary-btn"
+              onClick={handleBookDemo}
+              className="min-h-11 rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+            >
+              {currentTemplate.primaryLabel}
+            </button>
+            <button
+              type="button"
+              id="promo-secondary-btn"
+              onClick={handleSecondaryClick}
+              className="min-h-11 rounded-lg border border-blue-700 px-5 py-2.5 text-sm font-semibold text-blue-800 transition-colors hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+            >
+              {currentTemplate.secondaryLabel}
+            </button>
           </div>
         </DialogContent>
       </Dialog>

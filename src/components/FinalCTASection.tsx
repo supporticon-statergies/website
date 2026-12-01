@@ -31,7 +31,7 @@ export function FinalCTASection() {
             Setup in 15 Minutes.{" "}
             <span className="gradient-text">Customer Outcomes from Day One</span>
           </h2>
-          <p className="text-xl text-slate-500 mb-10 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-xl text-slate-900 mb-10 max-w-3xl mx-auto leading-relaxed">
             Sign up and see your first customer intelligence insight in under 15
             minutes. No implementation project. No IT dependency.
             Your customers start experiencing the difference the same week you deploy.
@@ -56,7 +56,7 @@ export function FinalCTASection() {
             </Button>
           </div>
 
-          <div className="mt-12 flex flex-wrap items-center justify-center gap-6 text-sm text-slate-400 font-medium">
+          <div className="mt-12 flex flex-wrap items-center justify-center gap-6 text-sm text-slate-900 font-medium">
             <span className="flex items-center gap-1.5">
               <CheckCircle className="w-4 h-4" style={{ color: '#93D152' }} />
               Free to start

@@ -63,36 +63,36 @@ const Features = () => {
       <AmbientAccent position="right" color="emerald" />
       <AmbientAccent position="left"  color="blue"    />
 
-      <div className="container mx-auto px-4 pt-2 md:pt-4 pb-12 md:pb-16 relative">
+      <div className="container relative mx-auto px-4 pb-12 pt-2 md:pb-16 md:pt-4">
         <div
           ref={reveal.ref}
-          className={`grid md:grid-cols-2 gap-8 lg:gap-12 items-center ${reveal.revealClasses}`}
+          className={`mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 ${reveal.revealClasses}`}
         >
-          <div className="max-w-2xl self-center pt-0">
-            <h1 className="text-5xl font-bold leading-tight md:text-6xl lg:text-7xl text-slate-900 tracking-normal" style={{ fontWeight: 600, fontFamily: "'Inter', sans-serif", letterSpacing: '-0.76px' }}>
-              <span style={{ color: '#93D152' }} className="pr-2 box-decoration-clone">
+          <div className="flex w-full min-w-0 flex-col items-start justify-center text-left">
+            <div className="w-full max-w-2xl">
+              <h1
+                className="font-sans text-4xl font-semibold leading-[1.08] tracking-[-0.76px] text-slate-900 sm:text-5xl md:text-5xl lg:text-5xl xl:text-6xl"
+                style={{ fontFamily: "'Inter', sans-serif", letterSpacing: "-0.76px" }}
+              >
+                <span className="block text-[#93D152]">
                 Six ways HelpDude turns customer friction into effortless resolution
-              </span>
-              <span className="block mt-2 pr-2">before trust is broken</span>
-            </h1>
-            <p className="mt-6 text-xl md:text-2xl text-muted-foreground leading-relaxed">
-            From first voice interaction to final update,
-            HelpDude handles the routine—so customers and engineers focus on what matters.
-            </p>
+                </span>
+                <span className="mt-2 block">before trust is broken</span>
+              </h1>
+              <p
+                className="mt-6 max-w-2xl text-left font-sans text-lg font-medium leading-relaxed text-slate-700 sm:text-xl"
+                style={{ fontFamily: "'Inter', sans-serif" }}
+              >
+                From first voice interaction to final update, HelpDude handles the routine—so customers and engineers focus on what matters.
+              </p>
+            </div>
           </div>
-          <div className="relative w-full flex items-center justify-center overflow-hidden">
-            <div style={{ width: "100%", maxWidth: "620px" }}>
+          <div className="flex w-full min-w-0 items-center justify-center">
+            <div className="aspect-[25/27] w-full max-w-[560px]">
               <iframe
                 src={`/HelpDude_Rotating_Wheel.html?v=${Date.now()}`}
                 title="HelpDude Rotating Wheel"
-                style={{
-                  width: "100%",
-                  height: "620px",
-                  border: "none",
-                  background: "transparent",
-                  display: "block",
-                  overflow: "hidden",
-                }}
+                className="block h-full w-full border-0 bg-transparent"
                 scrolling="no"
               />
             </div>
@@ -104,17 +104,26 @@ const Features = () => {
       <section className="container mx-auto px-4 py-8 md:py-14 relative">
         <div className="max-w-6xl mx-auto">
           {/* Banner */}
-          <div className="mb-10 w-full bg-white border-2 border-white p-6 rounded-2xl shadow-lg text-center animate-in fade-in slide-in-from-bottom-4 duration-700">
-            <p className="text-lg md:text-xl text-slate-800 font-semibold md:whitespace-nowrap">
+          <div className="mb-10 flex min-h-24 w-full items-center justify-center rounded-2xl border-2 border-white bg-white p-6 text-center shadow-lg animate-in fade-in slide-in-from-bottom-4 duration-700">
+            <p
+              className="max-w-5xl font-sans text-2xl font-semibold leading-7 text-slate-900"
+              style={{ fontFamily: "'Inter', sans-serif" }}
+            >
               HelpDude handles the conversation. Your engineers handle the exceptions
             </p>
           </div>
 
-          <div className="text-center max-w-4xl mx-auto mb-8 md:mb-12">
-            <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tight text-slate-900 leading-tight">
+          <div className="mx-auto mb-8 max-w-4xl text-center md:mb-12">
+            <h2
+              className="mx-auto max-w-4xl font-sans text-3xl font-semibold leading-[1.15] tracking-[-0.76px] text-slate-950 md:text-5xl"
+              style={{ fontFamily: "'Inter', sans-serif", letterSpacing: "-0.76px" }}
+            >
               Smarter Support. Faster Solutions. Zero Complexity.
             </h2>
-            <p className="mt-4 text-lg md:text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto">
+            <p
+              className="mx-auto mt-4 max-w-2xl font-sans text-lg leading-relaxed text-slate-900 md:text-xl"
+              style={{ fontFamily: "'Inter', sans-serif" }}
+            >
               Discover how HelpDude brings intelligence, speed, and simplicity to every customer interaction.
             </p>
           </div>
@@ -140,10 +149,12 @@ const Features = () => {
       {/* Section 4: Core Features */}
       <section className="container mx-auto px-4 py-20 animate-in fade-in duration-700 delay-1000 fill-mode-both">
         <div className="max-w-7xl mx-auto">
-          <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tight mb-16 text-slate-900 text-center leading-tight">
+          <h2
+            className="mx-auto mb-16 max-w-5xl text-center font-sans text-4xl font-semibold leading-[1.15] tracking-[-0.76px] text-slate-950 md:text-5xl"
+            style={{ fontFamily: "'Inter', sans-serif", letterSpacing: "-0.76px" }}
+          >
             Core Features of HelpDude, and the Customer Outcomes They Create
           </h2>
-          </div>
 
           <motion.div 
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
@@ -280,6 +291,7 @@ const Features = () => {
               </p>
             </motion.div>
           </motion.div>
+        </div>
   
       </section>
 
@@ -288,35 +300,46 @@ const Features = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-slate-50/70 to-white pointer-events-none" />
         <div className="container mx-auto px-4 md:px-8 max-w-6xl relative">
           <FadeUp>
-            <div className="text-center mb-16">
-              <div className="section-label mb-4 mx-auto w-fit">The Problem We Solve</div>
-              <h2 className="font-display text-4xl md:text-5xl font-bold text-slate-900 mb-12">
-                Your SaaS company may be losing customers and you may not know why.
-              </h2>
-              
-              <div className="text-lg md:text-xl text-slate-600 max-w-3xl mx-auto space-y-6 mb-12">
-                <p>
-                  Silent churn starts when customers face friction but don't report it. Reporting an issue takes effort. Getting it resolved takes time. So instead of asking for help, customers simply disengage and leave.
-                </p>
-                <p>
-                  Meanwhile, support teams are overwhelmed with repetitive issues, leaving less time for the complex problems where human expertise can truly make a difference.
-                </p>
+            <div className="mb-16">
+              <div className="mx-auto mb-12 flex max-w-5xl flex-col items-center justify-center rounded-3xl border border-slate-200/80 bg-white/90 px-6 py-10 text-center shadow-[0_10px_40px_rgba(15,23,42,0.06)] sm:px-10 md:py-12">
+                <div className="section-label mb-4 mx-auto w-fit">The Problem We Solve</div>
+                <h2
+                  className="mx-auto mb-8 max-w-4xl font-sans text-4xl font-semibold leading-[1.15] tracking-[-0.76px] text-slate-950 md:text-5xl"
+                  style={{ fontFamily: "'Inter', sans-serif", letterSpacing: "-0.76px" }}
+                >
+                  Your SaaS company may be losing customers and you may not know why.
+                </h2>
+
+                <div
+                  className="mx-auto flex max-w-4xl flex-col justify-center space-y-6 text-center font-sans text-lg leading-relaxed text-slate-900 md:text-xl"
+                  style={{ fontFamily: "'Inter', sans-serif" }}
+                >
+                  <p>
+                    Silent churn starts when customers face friction but don't report it. Reporting an issue takes effort. Getting it resolved takes time. So instead of asking for help, customers simply disengage and leave.
+                  </p>
+                  <p>
+                    Meanwhile, support teams are overwhelmed with repetitive issues, leaving less time for the complex problems where human expertise can truly make a difference.
+                  </p>
+                </div>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center text-left">
+              <div className="grid grid-cols-1 items-stretch gap-8 text-left lg:grid-cols-2 lg:gap-12">
                 {/* Left Side: Wording in a box */}
-                <div className="bg-slate-50/80 p-8 md:p-12 rounded-3xl border border-slate-200/80 shadow-lg flex items-center h-full">
-                  <p className="font-bold text-slate-800 text-xl md:text-3xl leading-snug">
+                <div className="flex min-h-[320px] h-full w-full items-center rounded-3xl border border-slate-200/80 bg-slate-50/80 p-8 text-left shadow-lg md:p-12 lg:min-h-[400px]">
+                  <p
+                    className="w-full max-w-[36rem] text-left font-sans text-lg font-medium leading-[1.55] tracking-normal text-slate-800 sm:text-xl md:text-2xl"
+                    style={{ fontFamily: "'Inter', sans-serif", letterSpacing: "normal" }}
+                  >
                     HelpDude makes getting help effortless for customers and reduces the support burden with an AI Support Intelligence layer—so your teams can focus on the issues that matter most and retain more customers.
                   </p>
                 </div>
 
                 {/* Right Side: Image */}
-                <div className="relative w-full h-full flex items-center justify-center">
+                <div className="relative flex min-h-[320px] h-full w-full items-center justify-center overflow-hidden rounded-3xl border border-slate-200/50 bg-white shadow-lg lg:min-h-[400px]">
                   <img 
                     src="/feature_page.jpeg" 
                     alt="HelpDude support intelligence" 
-                    className="w-full h-full object-contain rounded-3xl shadow-lg border border-slate-200/50 hover:scale-105 transition-transform duration-500" 
+                    className="absolute inset-0 h-full w-full object-contain transition-transform duration-500 hover:scale-[1.02]" 
                   />
                 </div>
               </div>

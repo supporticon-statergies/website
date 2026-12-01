@@ -37,12 +37,7 @@ const devTeam: TeamMember[] = [
     linkedin: "shanmuga-sudhan-k",
   },
   {
-    name: "JaiManisa",
-    role: "Sales & Marketing Executive",
-    linkedin: "https://www.linkedin.com/in/jaimanisa-kirubakaran-76b733346?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
-  },
-  {
-    name: "JaiSudharshan",
+    name: "Jaisudharshan",
     role: "ML Developer",
     linkedin: "jaisudharshan-d",
   },
@@ -107,7 +102,7 @@ const TeamCard = ({ dev }: { dev: TeamMember }) => {
   };
 
   return (
-    <StaggerItem className="w-full max-w-[370px] md:max-w-none md:w-[calc(50%-16px)] lg:w-[calc(33.333%-22px)] flex relative z-10">
+    <StaggerItem className="relative z-10 flex w-full">
       {/* Outer glow wrapper — positioned outside framer-motion stacking context */}
       <div className="relative w-full">
         {/* External glow — static gradient */}
@@ -287,12 +282,12 @@ const About = () => {
               <h1 className="font-display text-4xl md:text-6xl font-extrabold text-slate-900 mb-8 leading-tight">
                 About Supporticon
               </h1>
-              <p className="text-xl text-slate-600 mb-6 leading-relaxed">
+              <p className="text-xl text-slate-900 mb-6 leading-relaxed">
                Supporticon Strategies Private Limited builds HelpDude, the AI support platform that resolves customer
                conversations by voice, phone, email, and chat for SaaS teams across India and beyond,
                and for manufacturing and hardware businesses that need every repair tracked from report to resolution.
               </p>
-              <p className="text-lg text-slate-500 mb-8 leading-relaxed">
+              <p className="text-lg text-slate-900 mb-8 leading-relaxed">
                 We exist because we believe the quality of your customer support
                 determines the trajectory of your business, and that most
                 helpdesk systems are built to manage ticket queues, not to
@@ -326,7 +321,7 @@ const About = () => {
                   Mission
                 </span>
               </div>
-              <div className="text-slate-500 text-lg leading-relaxed">
+              <div className="text-slate-900 text-lg leading-relaxed">
                 We create intelligent, secure AI tools that work with humans,
                 not against them, to enhance the support experience. Through
                 personalization, enterprise grade security, and measurable ROI,
@@ -345,7 +340,7 @@ const About = () => {
                   Vision
                 </span>
               </div>
-              <div className="text-slate-500 text-lg leading-relaxed">
+              <div className="text-slate-900 text-lg leading-relaxed">
                 To make customer support a source of pride, joy, and growth, for
                 both the people who deliver it and the customers who experience
                 it, ensuring each interaction fosters trust, value, and
@@ -360,7 +355,10 @@ const About = () => {
         <div className="mt-12 max-w-5xl mx-auto px-4">
           <div className="rounded-3xl bg-[#93D152]/5 border border-[#93D152]/20 shadow-lg p-8 md:p-10 text-center relative overflow-hidden">
             <div className="absolute top-0 left-0 w-full h-1 rounded-t-3xl" style={{ background: 'linear-gradient(to right, #93D152, #93D152cc)' }}></div>
-            <p className="text-xl md:text-2xl font-display font-medium text-slate-800 leading-relaxed italic relative z-10">
+            <p
+              className="relative z-10 font-sans text-xl font-medium leading-relaxed tracking-[-0.76px] text-slate-950 italic md:text-2xl"
+              style={{ fontFamily: "'Inter', sans-serif", letterSpacing: "-0.76px" }}
+            >
               "We envision a world where every helpdesk system interaction builds customer trust, deepens product understanding,<br className="hidden md:block" /> and strengthens the long term relationship between a business and the people it serves."
             </p>
           </div>
@@ -373,12 +371,12 @@ const About = () => {
         <h2 className="font-display text-4xl font-bold text-center mb-4 text-slate-900 leading-tight">
           Supporticon Story
         </h2>
-        <p className="text-center text-lg text-slate-500 mb-16">
+        <p className="text-center text-lg text-slate-900 mb-16">
           How a Personal Observation Became a SaaS IT Helpdesk Software Company
         </p>
         <div className="max-w-4xl mx-auto">
           <Card className="p-8 md:p-12 rounded-[2.5rem] border-green-50 shadow-xl bg-white/70 backdrop-blur-md">
-            <div className="prose prose-lg max-w-none text-slate-500 leading-relaxed">
+            <div className="prose prose-lg max-w-none text-slate-900 leading-relaxed">
               <p className="mb-6 flex items-baseline gap-1">
                 <span className="text-5xl font-bold text-green-600 leading-none select-none">E</span>
                 <span>
@@ -409,7 +407,7 @@ const About = () => {
                 answer, delivered with clarity and genuine care, something
                 remarkable happened. The customer felt it. He felt it. He would
                 say:{" "}
-                <span className="font-semibold text-slate-700 italic">
+                <span className="font-semibold text-slate-900 italic">
                   "This call made my day."
                 </span>{" "}
                 And she knew: that is the product. That moment, at scale, for
@@ -445,7 +443,7 @@ const About = () => {
                 <p className="text-xl text-green-600 font-bold mb-4 tracking-wide">
                   CEO & Founder
                 </p>
-                <p className="text-slate-500 text-lg leading-relaxed mb-6">
+                <p className="text-slate-900 text-lg leading-relaxed mb-6">
                   Gowthami leads Supporticon's vision to transform SaaS customer
                   support through AI powered IT helpdesk software. Her core
                   belief: every SaaS business's strongest retention tool is a
@@ -457,7 +455,7 @@ const About = () => {
                   href="https://www.linkedin.com/in/supporticon-gowthami/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 bg-slate-50 text-slate-700 px-6 py-3 rounded-full font-bold hover:bg-indigo-50 hover:text-indigo-600 transition-all shadow-sm"
+                  className="inline-flex items-center gap-3 bg-slate-50 text-slate-900 px-6 py-3 rounded-full font-bold hover:bg-indigo-50 hover:text-indigo-600 transition-all shadow-sm"
                 >
                   <Linkedin className="h-5 w-5" />
                   Connect on LinkedIn
@@ -479,7 +477,7 @@ const About = () => {
             <h2 className="font-display text-4xl md:text-5xl font-black text-slate-900 leading-tight mb-4">
               Meet the Team Behind Supporticon
             </h2>
-            <p className="text-lg md:text-xl text-slate-500 max-w-3xl mx-auto font-medium">
+            <p className="text-lg md:text-xl text-slate-900 max-w-3xl mx-auto font-medium">
               Passionate engineers, designers, and AI specialists building the future of customer support.
             </p>
 
@@ -487,7 +485,7 @@ const About = () => {
             <div className="w-24 h-1.5 mx-auto mt-6 rounded-full shadow-sm" style={{ background: 'linear-gradient(to right, #93D152, #93D152aa, #3b82f6)' }} />
           </div>
 
-          <StaggerContainer className="flex flex-wrap gap-8 max-w-6xl mx-auto justify-center relative z-10">
+          <StaggerContainer className="relative z-10 mx-auto grid max-w-5xl grid-cols-1 gap-8 md:grid-cols-2">
             {devTeam.map((dev) => (
               <TeamCard key={dev.name} dev={dev} />
             ))}
@@ -522,7 +520,7 @@ const About = () => {
                         <p className="font-bold text-slate-900 text-lg mb-1">
                           Address
                         </p>
-                        <p className="text-slate-500 leading-relaxed text-lg">
+                        <p className="text-slate-900 leading-relaxed text-lg">
                           7-14/4, Madam Sandhu,
                           <br />
                           Tharamangalam, Salem,
@@ -540,7 +538,7 @@ const About = () => {
                         <p className="font-bold text-slate-900 text-lg mb-1">
                           Mobile
                         </p>
-                        <p className="text-slate-600 font-bold text-xl">
+                        <p className="text-slate-900 font-bold text-xl">
                           +91 866 734 7679
                         </p>
                       </div>
@@ -554,7 +552,7 @@ const About = () => {
                         <p className="font-bold text-slate-900 text-lg mb-1">
                           Business Hours
                         </p>
-                        <p className="text-slate-500 font-medium text-lg">
+                        <p className="text-slate-900 font-medium text-lg">
                           Monday to Friday, 10:00 AM to 7:00 PM (IST)
                         </p>
                       </div>
@@ -612,7 +610,7 @@ const About = () => {
 
                 {/* Footer Message */}
                 <div className="p-6 bg-slate-50 rounded-3xl border border-slate-100">
-                  <p className="text-slate-600 leading-relaxed font-medium">
+                  <p className="text-slate-900 leading-relaxed font-medium">
                     Ready to transform your support operations? Let's discuss
                     how Help Dude can elevate your customer experience.
                   </p>

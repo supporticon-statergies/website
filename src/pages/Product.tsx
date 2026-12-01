@@ -69,7 +69,7 @@ const Product = () => {
               <h1 className="font-display text-5xl md:text-7xl font-bold mb-6 text-slate-900 leading-tight">
                 HelpDude
               </h1>
-              <p className="text-lg text-slate-500 mb-8 leading-relaxed">
+              <p className="text-lg text-slate-900 mb-8 leading-relaxed">
                 HelpDude is Supporticon's AI support platform built for SaaS teams scaling
                 past their first 100 customers, and for manufacturing & hardware businesses
                 that support physical products. It resolves conversations by voice, phone,

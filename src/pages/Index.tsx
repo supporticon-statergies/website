@@ -73,7 +73,7 @@ const Home = () => {
                 <h2 className="font-display text-3xl sm:text-4xl md:text-[40px] lg:text-[44px] font-bold text-slate-900 mb-6 leading-tight">
                   One Platform — Brings your Customers from multiple channels
                 </h2>
-                <p className="text-xl md:text-2xl text-slate-500 leading-relaxed mb-10">
+                <p className="text-xl md:text-2xl text-slate-900 leading-relaxed mb-10">
                   Whether it's email, chat, Voice, WhatsApp or Instagram — HelpDude meets your customers on their terms,
                   in their language. Every conversation feels personal and has full context while hand-off to human expert.
                 </p>
@@ -81,7 +81,7 @@ const Home = () => {
                   {["Email", "Live Chat", "WhatsApp", "Voice", "Instagram"].map((channel) => (
                     <span
                       key={channel}
-                      className="px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200/70 text-xs font-semibold text-slate-600"
+                      className="rounded-full border border-[#93D152]/40 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700"
                     >
                       {channel}
                     </span>
@@ -140,7 +140,10 @@ const Home = () => {
               <FloatIn>
                 <div className="text-center mt-14 sm:mt-16 mb-8 sm:mb-10">
                   <div className="section-label mb-3">The Proof</div>
-                  <h3 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
+                  <h3
+                    className="mx-auto max-w-4xl font-sans text-2xl font-bold leading-tight tracking-[-0.76px] text-slate-900 sm:text-3xl md:text-4xl"
+                    style={{ fontFamily: "'Inter', sans-serif", letterSpacing: "-0.76px" }}
+                  >
                     Customer Experience decides who they stay with
                   </h3>
                 </div>
@@ -194,11 +197,14 @@ const Home = () => {
               {/* The Challenge for Businesses: Content Left (in a box), Image Right */}
               <div className="grid lg:grid-cols-2 gap-8 lg:gap-10 items-stretch">
                 <FloatIn delay={0} className="h-full">
-                  <div className="bg-white rounded-2xl md:rounded-3xl p-8 sm:p-10 lg:p-12 border border-slate-200/80 shadow-[0_10px_40px_rgba(0,0,0,0.06)] flex flex-col justify-center text-left h-full">
-                    <h3 className="font-display text-2xl sm:text-3xl md:text-[34px] font-bold text-slate-900 leading-tight mb-5">
+                  <div
+                    className="flex h-full flex-col justify-center rounded-2xl border border-slate-200/80 bg-white p-8 text-left shadow-[0_10px_40px_rgba(0,0,0,0.06)] sm:p-10 md:rounded-3xl lg:p-12"
+                    style={{ fontFamily: "'Inter', sans-serif", letterSpacing: "-0.76px" }}
+                  >
+                    <h3 className="mb-5 font-sans text-2xl font-bold leading-tight tracking-[-0.76px] text-slate-900 sm:text-3xl md:text-[34px]">
                       The Reality & Challenge for Every Business
                     </h3>
-                    <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+                    <p className="font-sans text-base leading-relaxed text-slate-900 sm:text-lg">
                       Statistics like these rarely justify increasing the support budget. Customer expectations keep rising, while headcount remains the same or reduces. That is the reality and challenge for every business.
                     </p>
                   </div>
@@ -247,36 +253,33 @@ const Home = () => {
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
                   {/* Left Column: Content */}
-                  <div className="lg:col-span-7 flex flex-col justify-center text-left">
-                    <div className="mb-3">
-                      <h2 className="text-xl sm:text-2xl font-black tracking-tight text-[#0f284e] uppercase">
-                        HELPDUDE
-                      </h2>
-                      <p className="text-slate-600 text-sm sm:text-base mt-1 font-normal leading-relaxed">
-                        Let AI handle what it can. Let your experts handle what matters. No guesses.
-                      </p>
-                    </div>
+                  <div className="flex w-full flex-col items-start justify-center text-left lg:col-span-7">
+                    <div
+                      className="w-full max-w-[42rem] text-left"
+                      style={{ fontFamily: "'Inter', sans-serif" }}
+                    >
+                      <div className="mb-5">
+                        <h2 className="text-xl font-bold text-[#0f284e] sm:text-2xl">
+                          <span className="inline-block tracking-[0.04em]">HelpDude</span>
+                        </h2>
+                        <p className="mt-2 text-sm leading-relaxed tracking-normal text-slate-700 sm:text-base">
+                          Let AI handle what it can. Let your experts handle what matters. No guesses.
+                        </p>
+                      </div>
 
-                    <h3 className="font-normal font-sans text-2xl sm:text-3xl md:text-[30px] lg:text-[32px] text-slate-900 leading-[1.35] tracking-normal mt-3 mb-8" style={{ fontWeight: 400, fontFamily: "'Inter', sans-serif" }}>
-                      Reduce customer support costs, resolve issues faster, and deliver consistent customer experiences across channels and languages —{" "}
-                      <span className="block mt-1 font-normal text-slate-800" style={{ fontWeight: 400 }}>
-                        with AI that knows when to{" "}
-                        <span className="relative inline-block font-semibold text-[#1e8e3e] px-1">
-                          <span className="absolute inset-0 bg-emerald-400/25 blur-md rounded-full -z-10 scale-125 pointer-events-none"></span>
-                          automate
-                        </span>{" "}
-                        and when to bring in a{" "}
-                        <span className="relative inline-block font-semibold text-[#0077ff] px-1">
-                          <span className="absolute inset-0 bg-sky-400/30 blur-md rounded-full -z-10 scale-125 pointer-events-none"></span>
-                          human.
+                      <h3 className="mb-8 text-left text-2xl font-semibold leading-[1.35] tracking-[-0.76px] text-[#172b45] sm:text-3xl md:text-[30px]">
+                        Reduce customer support costs, resolve issues faster, and deliver consistent customer experiences across channels and languages —{" "}
+                        <span className="mt-2 block text-[#263b55]">
+                          with AI that knows when to{" "}
+                          <span className="font-semibold text-[#166534]">automate</span>{" "}
+                          and when to bring in a{" "}
+                          <span className="font-semibold text-[#0057b8]">human.</span>
                         </span>
-                      </span>
-                    </h3>
+                      </h3>
 
-                    <div>
                       <Link
                         to="/product"
-                        className="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-white text-slate-800 text-sm font-semibold shadow-[0_2px_12px_rgba(0,0,0,0.08)] border border-slate-200/70 hover:bg-slate-50 hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
+                        className="inline-flex items-center justify-center rounded-full border border-slate-200/70 bg-white px-6 py-2.5 text-sm font-semibold text-slate-800 shadow-[0_2px_12px_rgba(0,0,0,0.08)] transition-all duration-200 hover:scale-[1.02] hover:bg-slate-50 hover:shadow-md active:scale-[0.98]"
                       >
                         Discover Hybrid Support
                       </Link>
@@ -335,10 +338,13 @@ const Home = () => {
             <div className="mb-20">
               <FloatIn>
                 <div className="mt-16 sm:mt-24 mb-8 sm:mb-10 text-center">
-                  <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 tracking-[-0.03em] leading-tight mb-4">
+                  <h2
+                    className="mx-auto mb-4 max-w-5xl font-sans text-3xl font-semibold leading-[1.15] tracking-[-0.76px] text-slate-950 sm:text-4xl md:text-5xl"
+                    style={{ fontFamily: "'Inter', sans-serif", letterSpacing: "-0.76px" }}
+                  >
                     See HelpDude in Action
                   </h2>
-                  <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
+                  <p className="text-base sm:text-lg text-slate-900 leading-relaxed max-w-2xl mx-auto">
                     Watch how HelpDude handles customer queries automatically and how it hands off to human support.
                   </p>
                 </div>
@@ -361,10 +367,13 @@ const Home = () => {
             <div>
               <FloatIn>
                 <div className="mt-16 sm:mt-24 mb-8 sm:mb-10 text-center">
-                  <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 tracking-[-0.03em] leading-tight mb-4">
+                  <h2
+                    className="mx-auto mb-4 max-w-5xl font-sans text-3xl font-semibold leading-[1.15] tracking-[-0.76px] text-slate-950 sm:text-4xl md:text-5xl"
+                    style={{ fontFamily: "'Inter', sans-serif", letterSpacing: "-0.76px" }}
+                  >
                     Connect Across Every Channel
                   </h2>
-                  <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
+                  <p className="text-base sm:text-lg text-slate-900 leading-relaxed max-w-2xl mx-auto">
                     Meet your customers on Email, Voice, Web Chat, WhatsApp, and Instagram from one unified workspace.
                   </p>
                 </div>
