@@ -153,6 +153,7 @@ const Preloader = ({
 import { AuthProvider } from "@/context/AuthContext";
 import { AuthModal } from "@/components/AuthModal";
 import { PromoModal } from "@/components/PromoModal";
+import { CookieConsentBanner } from "@/components/CookieConsentBanner";
 
 function App() {
   const isMobile = useIsMobile();
@@ -178,6 +179,7 @@ function App() {
             basename={import.meta.env.BASE_URL.replace(/\/$/, "") || undefined}
           >
             <ScrollToTop />
+            <CookieConsentBanner />
 
             <div
               className={`relative min-h-screen overflow-x-hidden ${isLoading ? "h-screen overflow-hidden" : ""}`}

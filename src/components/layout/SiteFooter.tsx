@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { supporticonUploads } from "@/assets/supporticon-uploads";
 import { Mail, MapPin, Phone, Linkedin, Instagram, ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
+import { OPEN_COOKIE_SETTINGS_EVENT } from "@/components/CookieConsentBanner";
 
 const quickLinks = [
   { name: "Home", path: "/" },
@@ -130,13 +131,30 @@ export const SiteFooter = () => {
           </p>
           <div className="flex items-center gap-5">
             <Link
-              to="/legal"
+              to="/legal?section=privacy"
               className="text-xs text-white/80 transition-colors duration-200 hover:text-emerald-300"
             >
               Privacy Policy
             </Link>
             <Link
-              to="/legal"
+              to="/legal?section=cookies"
+              className="text-xs text-white/80 transition-colors duration-200 hover:text-emerald-300"
+            >
+              Cookie Policy
+            </Link>
+            <button
+              type="button"
+              onClick={() =>
+                window.dispatchEvent(
+                  new CustomEvent(OPEN_COOKIE_SETTINGS_EVENT),
+                )
+              }
+              className="text-xs text-white/80 transition-colors duration-200 hover:text-emerald-300"
+            >
+              Cookie Settings
+            </button>
+            <Link
+              to="/legal?section=terms"
               className="text-xs text-white/80 transition-colors duration-200 hover:text-emerald-300"
             >
               Terms of Service

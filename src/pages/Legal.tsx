@@ -1,19 +1,185 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, type ReactNode } from "react";
 import { SEO } from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { useSearchParams } from "react-router-dom";
 import { useScrollToTop } from "@/hooks/use-scroll-to-top";
 
+const privacySectionId = (title: string) =>
+  `privacy-${title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "")}`;
+
+const privacyHeadings = [
+  "Thank You for Visiting Supporticon",
+  "1. Definitions",
+  "2. Scope of This Privacy Notice",
+  "3. Personal Data Collection, Processing, Storage and Protection",
+  "4. Storage of Personal Data",
+  "5. Use and Processing of Personal Data",
+  "6. Cookies and Similar Tracking Technologies",
+  "7. Third-Party Services",
+  "8. Personal Data Retention and Deletion",
+  "9. Data Security and Access Control",
+  "10. Your Privacy Rights and Choices",
+  "11. Your Privacy Choices",
+  "12. Supplemental Privacy Notice for Users in the EEA",
+  "13. Updates to This Privacy Notice",
+  "14. Contact Us",
+];
+
+const cookieHeadings = [
+  "1. Introduction",
+  "2. What Are Cookies?",
+  "3. Why Do We Use Cookies?",
+  "4. Types of Cookies We Use",
+  "5. Third-Party Cookies",
+  "6. How to Manage Cookies",
+  "7. Cookie Consent",
+  "8. Data Protection and Privacy",
+  "9. Changes to This Cookie Policy",
+  "10. Contact Us",
+];
+
+const PrivacySection = ({
+  title,
+  children,
+}: {
+  title: string;
+  children: ReactNode;
+}) => (
+  <section
+    id={privacySectionId(title)}
+    className="scroll-mt-8 grid gap-4 border-t border-border py-7 md:grid-cols-[220px_minmax(0,1fr)] md:gap-10"
+  >
+    <h2 className="text-xl font-semibold leading-snug text-primary md:sticky md:top-8 md:self-start">
+      {title}
+    </h2>
+    <div className="space-y-4 text-black leading-relaxed">
+      {children}
+    </div>
+  </section>
+);
+
+const PrivacyWebsiteNotice = () => (
+  <div className="divide-y divide-border">
+    <PrivacySection title="Thank You for Visiting Supporticon">
+      <p>At Supporticon, we value your privacy and are committed to protecting your personal information. We follow appropriate privacy and security practices to ensure that personal information is collected, processed, stored and used responsibly.</p>
+      <p>This Privacy Notice explains how Supporticon collects, uses, stores, processes and protects your personal information when you visit our website or interact with our website-related services.</p>
+      <p>Our purpose is to provide transparency about the personal information we collect, the reasons for collecting it, how we use it and the measures we take to protect it.</p>
+      <p>Supporticon provides business-oriented software solutions, including HelpDude, to help organizations manage and improve their customer support operations.</p>
+      <p>Access to personal information within Supporticon is restricted to authorized employees who require such information to perform their assigned responsibilities.</p>
+    </PrivacySection>
+
+    <PrivacySection title="1. Definitions">
+      <p><strong>Customer</strong> means any organization or business that has purchased, subscribed to or otherwise uses Supporticon&apos;s products and services.</p>
+      <p><strong>Personal Data</strong> means any information relating to an identified or identifiable natural person.</p>
+      <p><strong>Products</strong> means the software products and services provided by Supporticon, including HelpDude and related features.</p>
+      <p><strong>We, Us, Our or Supporticon</strong> refers to Supporticon and its website-related services.</p>
+      <p><strong>Website or Websites</strong> means Supporticon&apos;s official website, https://supporticon.com, and other web pages or online services operated by Supporticon.</p>
+      <p><strong>You or Your</strong> refers to individuals visiting or interacting with Supporticon through its website.</p>
+    </PrivacySection>
+
+    <PrivacySection title="2. Scope of This Privacy Notice">
+      <p>This Privacy Notice applies to individuals whose personal information is collected, processed or stored by Supporticon through its website and related website activities.</p>
+      <h3 className="font-semibold text-slate-900">2.1 Website Visitors</h3>
+      <p>It applies to individuals who visit or interact with our website, browse pages or use website features.</p>
+      <h3 className="font-semibold text-slate-900">2.2 Enquiry and Contact Forms</h3>
+      <p>It applies to individuals who submit contact forms, enquiries, feedback or other requests through our website.</p>
+      <h3 className="font-semibold text-slate-900">2.3 Product Demonstration and Trial Requests</h3>
+      <p>It applies to individuals who request demonstrations, express interest in HelpDude or request trial access.</p>
+      <h3 className="font-semibold text-slate-900">2.4 Website Communications</h3>
+      <p>It covers personal information processed when we communicate regarding enquiries, demonstrations, product information and business interactions.</p>
+      <h3 className="font-semibold text-slate-900">2.5 Cookies and Similar Technologies</h3>
+      <p>This notice explains our use of cookies and similar technologies for website functionality, preferences, performance and marketing measurement where applicable.</p>
+      <p>Information processed through the HelpDude product is covered separately by the HelpDude Product Privacy Notice.</p>
+    </PrivacySection>
+
+    <PrivacySection title="3. Personal Data Collection, Processing, Storage and Protection">
+      <h3 className="font-semibold text-slate-900">3.1 Personal Data We Collect</h3>
+      <p>Supporticon may collect name, email address, company name, phone number, enquiry or message details and voluntarily provided business requirements.</p>
+      <p>Depending on enabled features, we may also collect IP address, browser and device information, approximate location, pages visited, visit times, referral sources and diagnostic information.</p>
+      <h3 className="font-semibold text-slate-900">3.2 Purpose of Collecting Personal Data</h3>
+      <p>We use personal data for visitor identification, enquiry management, demonstration requests, business communication, service information, website improvement, security and applicable marketing activities.</p>
+      <h3 className="font-semibold text-slate-900">3.3 Information Submitted Through Website Forms</h3>
+      <p>Submitted information may be used to review requests, contact you, arrange demonstrations or business discussions, respond to product questions and maintain records of enquiries.</p>
+      <p>Please avoid submitting sensitive personal information through general website forms unless specifically requested.</p>
+      <h3 className="font-semibold text-slate-900">3.4 Information Collected Automatically</h3>
+      <p>Technical information collected through server logs, cookies and similar technologies may be used to maintain availability and performance, identify errors, monitor usage, protect against misuse and understand navigation.</p>
+    </PrivacySection>
+
+    <PrivacySection title="4. Storage of Personal Data">
+      <p>Supporticon stores personal information securely in storage systems used to operate and manage our website and related business activities. Appropriate safeguards are implemented to protect information from unauthorized access, alteration or loss.</p>
+    </PrivacySection>
+
+    <PrivacySection title="5. Use and Processing of Personal Data">
+      <p>We process personal data only for legitimate purposes for which it was collected or purposes permitted by applicable law. Our practices include purpose restriction, data minimization, limited access and appropriate data protection measures.</p>
+      <p>We do not intentionally use personal data for unrelated purposes.</p>
+    </PrivacySection>
+
+    <PrivacySection title="6. Cookies and Similar Tracking Technologies">
+      <p>We use cookies and similar technologies for essential website functionality, remembering preferences, analyzing performance and traffic, and measuring marketing campaign effectiveness where applicable.</p>
+      <p>Strictly necessary cookies may be used where legally permitted. Non-essential analytics and marketing cookies are activated only after the required consent.</p>
+      <p>You can manage cookie preferences through the cookie consent banner or preference settings available on our website. Please refer to our Cookie Policy for category and retention details.</p>
+    </PrivacySection>
+
+    <PrivacySection title="7. Third-Party Services">
+      <p>Supporticon may use providers for hosting, analytics, security, form processing, email communications and marketing measurement. These providers may process personal information on our behalf under contractual and data protection requirements.</p>
+      <p>Third-party websites and services operate independently and have their own privacy practices. We encourage you to review their privacy notices.</p>
+    </PrivacySection>
+
+    <PrivacySection title="8. Personal Data Retention and Deletion">
+      <p>We retain personal data only for as long as necessary to fulfil the purposes for which it was collected and in accordance with business, operational and legal requirements.</p>
+      <p>Under our current data retention policy, customer personal data is retained for six months after which it is scheduled for deletion. Data may be retained longer when required by law or another lawful ground.</p>
+    </PrivacySection>
+
+    <PrivacySection title="9. Data Security and Access Control">
+      <p>We implement technical and organizational measures including encryption of stored personal information, access restrictions, logging and controls to protect confidentiality and integrity throughout processing and storage.</p>
+    </PrivacySection>
+
+    <PrivacySection title="10. Your Privacy Rights and Choices">
+      <p>Depending on your location and applicable law, you may have rights to access, correct or delete personal data; restrict or object to processing; request data portability; and withdraw consent.</p>
+      <p>To exercise a right, contact <a className="font-medium text-primary underline" href="mailto:founder@supporticon.com">founder@supporticon.com</a>. We may verify your identity and will respond within required timeframes. Certain rights may be subject to legal limitations or exceptions.</p>
+    </PrivacySection>
+
+    <PrivacySection title="11. Your Privacy Choices">
+      <p>You may choose whether to provide optional information, manage communication preferences, manage cookie preferences and opt in or out of optional marketing communications where offered.</p>
+    </PrivacySection>
+
+    <PrivacySection title="12. Supplemental Privacy Notice for Users in the EEA">
+      <p>This supplemental notice applies to individuals located in the European Economic Area and supplements our main Privacy Notice.</p>
+      <h3 className="font-semibold text-slate-900">12.1 Legal Basis and Purpose for Processing</h3>
+      <p>We process Personal Data under applicable legal bases such as performance of a contract, legitimate interests, consent and legal obligations.</p>
+      <p>Legitimate interests may include website security, preventing misuse, monitoring performance, managing business relationships and maintaining operational records.</p>
+      <h3 className="font-semibold text-slate-900">12.2 Your Privacy Rights in the EEA</h3>
+      <p>You may have rights under GDPR, including the rights described in Section 10 of this Notice.</p>
+      <h3 className="font-semibold text-slate-900">12.3 Contact Us</h3>
+      <p>Questions about EEA data processing may be sent to <a className="font-medium text-primary underline" href="mailto:founder@supporticon.com">founder@supporticon.com</a>.</p>
+    </PrivacySection>
+
+    <PrivacySection title="13. Updates to This Privacy Notice">
+      <p>We may update this Privacy Notice to reflect changes in our website, business operations or applicable requirements. The Last Updated date will be revised when changes are made.</p>
+      <p>Your continued use of our website after an update means the revised Notice applies to your subsequent use.</p>
+    </PrivacySection>
+
+    <PrivacySection title="14. Contact Us">
+      <p><strong>Company:</strong> Supporticon</p>
+      <p><strong>Email:</strong> <a className="font-medium text-primary underline" href="mailto:founder@supporticon.com">founder@supporticon.com</a></p>
+      <p><strong>Website:</strong> <a className="font-medium text-primary underline" href="https://supporticon.com" target="_blank" rel="noopener noreferrer">https://supporticon.com</a></p>
+    </PrivacySection>
+  </div>
+);
+
 const Legal = () => {
   const [searchParams] = useSearchParams();
-  const [activeSection, setActiveSection] = useState<"terms" | "privacy">(
+  const [activeSection, setActiveSection] = useState<"terms" | "privacy" | "cookies">(
     "terms",
   );
 
   useEffect(() => {
     const section = searchParams.get("section");
-    if (section === "terms" || section === "privacy") {
+    if (section === "terms" || section === "privacy" || section === "cookies") {
       setActiveSection(section);
     }
   }, [searchParams]);
@@ -253,9 +419,80 @@ const Legal = () => {
       ),
     },
     {
+      id: "cookies",
+      title: "Cookie Policy",
+      content: (
+        <div className="divide-y divide-border">
+          <PrivacySection title="1. Introduction">
+            <p>This Cookie Policy explains how Supporticon uses cookies and similar tracking technologies when you visit our website.</p>
+            <p>Cookies help us improve website functionality, understand how visitors interact with our website, remember preferences and provide a better browsing experience.</p>
+            <p>This policy explains what cookies are, why we use them, the types of cookies we may use and how you can manage your cookie preferences.</p>
+            <p>This Cookie Policy should be read together with our <a className="font-medium text-primary underline" href="/legal?section=privacy">Privacy Policy</a>.</p>
+          </PrivacySection>
+
+          <PrivacySection title="2. What Are Cookies?">
+            <p>Cookies are small text files stored on your device when you visit a website. They help websites recognize your device and provide essential website features.</p>
+            <p>Session cookies expire when you close your browser. Persistent cookies remain on your device for a specified period or until you delete them.</p>
+            <p>Websites may also use pixels, tags, scripts and local storage. This Cookie Policy applies to similar technologies where used.</p>
+          </PrivacySection>
+
+          <PrivacySection title="3. Why Do We Use Cookies?">
+            <p><strong className="text-slate-900">Essential Website Functionality:</strong> To ensure the website operates properly and provide essential features.</p>
+            <p><strong className="text-slate-900">User Preferences:</strong> To remember settings such as language and display choices.</p>
+            <p><strong className="text-slate-900">Website Performance:</strong> To understand performance and identify technical issues.</p>
+            <p><strong className="text-slate-900">Analytics:</strong> To understand visitor interactions and improve our services.</p>
+            <p><strong className="text-slate-900">Marketing and Communication:</strong> To measure marketing effectiveness and provide relevant communications where applicable and permitted.</p>
+          </PrivacySection>
+
+          <PrivacySection title="4. Types of Cookies We Use">
+            <p><strong className="text-slate-900">4.1 Strictly Necessary Cookies</strong> — Essential for security, navigation, access to areas of the website and remembering cookie consent choices.</p>
+            <p><strong className="text-slate-900">4.2 Functional Cookies</strong> — Remember choices such as language and customized settings.</p>
+            <p><strong className="text-slate-900">4.3 Analytics and Performance Cookies</strong> — Help us understand page visits, visit duration and website errors so we can improve usability and performance.</p>
+            <p><strong className="text-slate-900">4.4 Advertising and Marketing Cookies</strong> — Used only where applicable and with the required consent to measure campaigns and provide relevant advertisements.</p>
+            <p><strong className="text-slate-900">4.5 Cookie Details and Duration</strong> — The cookies in use may change with website features and third-party services. Details of providers, purposes, categories and durations will be updated as changes occur.</p>
+          </PrivacySection>
+
+          <PrivacySection title="5. Third-Party Cookies">
+            <p>Some cookies may be placed by third-party analytics providers, marketing platforms and technology partners. Their use is governed by their own privacy and cookie policies.</p>
+            <p>Third parties may collect browser details, device identifiers, page visits and interactions with website content. Supporticon does not control their independent practices but applies applicable consent requirements.</p>
+          </PrivacySection>
+
+          <PrivacySection title="6. How to Manage Cookies">
+            <p>You can manage preferences through our cookie consent banner or preference settings, or through your browser settings.</p>
+            <p>You may accept all cookies, reject non-essential cookies while allowing necessary cookies, customize individual categories or withdraw consent.</p>
+            <p>Disabling certain cookies may affect website functionality. Deleting browser cookies may remove saved preferences and cause the banner to appear again.</p>
+          </PrivacySection>
+
+          <PrivacySection title="7. Cookie Consent">
+            <p>When you first visit our website, you may see a cookie banner allowing you to accept or reject non-essential cookies or customize your preferences.</p>
+            <p>Strictly necessary cookies may be used without consent where legally permitted. Analytics and marketing cookies are activated only after the required consent.</p>
+            <p>You can change or withdraw consent through the available cookie preference settings. Withdrawal does not affect processing carried out before withdrawal.</p>
+          </PrivacySection>
+
+          <PrivacySection title="8. Data Protection and Privacy">
+            <p>Cookie information may include online identifiers, device information and browsing activity. Where personal data is collected, we process it under applicable data protection laws.</p>
+            <p>For details, please read our <a className="font-medium text-primary underline" href="/legal?section=privacy">Privacy Policy</a>. Cookie-related information is retained only for the applicable purpose and provider-required period.</p>
+          </PrivacySection>
+
+          <PrivacySection title="9. Changes to This Cookie Policy">
+            <p>We may update this Cookie Policy to reflect changes in cookie usage, website technology or legal requirements. Updates will be published on this page with the revised Last Updated date.</p>
+          </PrivacySection>
+
+          <PrivacySection title="10. Contact Us">
+            <p><strong>Company:</strong> Supporticon</p>
+            <p><strong>Email:</strong> <a className="font-medium text-primary underline" href="mailto:founder@supporticon.com">founder@supporticon.com</a></p>
+            <p><strong>Website:</strong> <a className="font-medium text-primary underline" href="https://supporticon.com" target="_blank" rel="noopener noreferrer">https://supporticon.com</a></p>
+          </PrivacySection>
+        </div>
+      ),
+    },
+    {
       id: "privacy",
       title: "Privacy Policy",
       content: (
+        <>
+          <PrivacyWebsiteNotice />
+          {false && (
         <div className="space-y-8">
           <div>
             <h2 className="text-2xl font-semibold mb-4">Who We Are</h2>
@@ -549,6 +786,8 @@ const Legal = () => {
             </p>
           </div>
         </div>
+          )}
+        </>
       ),
     },
   ];
@@ -582,24 +821,74 @@ const Legal = () => {
                 <h2 className="text-lg font-semibold mb-4">Legal Documents</h2>
                 <div className="space-y-2">
                   {sections.map((section) => (
-                    <Button
-                      key={section.id}
-                      variant={
-                        activeSection === section.id ? "default" : "ghost"
-                      }
-                      className={`w-full justify-start text-left h-auto py-3 px-4 ${
-                        activeSection === section.id
-                          ? "bg-primary text-primary-foreground"
-                          : "hover:bg-muted"
-                      }`}
-                      onClick={() =>
-                        setActiveSection(section.id as "terms" | "privacy")
-                      }
-                    >
-                      <div>
+                    <div key={section.id}>
+                      <Button
+                        variant={
+                          activeSection === section.id ? "default" : "ghost"
+                        }
+                        className={`w-full justify-start text-left h-auto py-3 px-4 ${
+                          activeSection === section.id
+                            ? "bg-primary text-primary-foreground"
+                            : "hover:bg-muted"
+                        }`}
+                        onClick={() =>
+                          setActiveSection(
+                            section.id as "terms" | "privacy" | "cookies",
+                          )
+                        }
+                      >
                         <div className="font-medium">{section.title}</div>
-                      </div>
-                    </Button>
+                      </Button>
+
+                      {section.id === "privacy" && activeSection === "privacy" && (
+                        <nav
+                          aria-label="Privacy notice headings"
+                          className="mt-2 ml-3 border-l border-border pl-3"
+                        >
+                          {privacyHeadings.map((heading) => (
+                            <button
+                              key={heading}
+                              type="button"
+                              className="block w-full py-1.5 text-left text-sm text-muted-foreground transition-colors hover:text-primary"
+                              onClick={() =>
+                                document
+                                  .getElementById(privacySectionId(heading))
+                                  ?.scrollIntoView({
+                                    behavior: "smooth",
+                                    block: "start",
+                                  })
+                              }
+                            >
+                              {heading}
+                            </button>
+                          ))}
+                        </nav>
+                      )}
+                      {section.id === "cookies" && activeSection === "cookies" && (
+                        <nav
+                          aria-label="Cookie policy headings"
+                          className="mt-2 ml-3 border-l border-border pl-3"
+                        >
+                          {cookieHeadings.map((heading) => (
+                            <button
+                              key={heading}
+                              type="button"
+                              className="block w-full py-1.5 text-left text-sm text-muted-foreground transition-colors hover:text-primary"
+                              onClick={() =>
+                                document
+                                  .getElementById(privacySectionId(heading))
+                                  ?.scrollIntoView({
+                                    behavior: "smooth",
+                                    block: "start",
+                                  })
+                              }
+                            >
+                              {heading}
+                            </button>
+                          ))}
+                        </nav>
+                      )}
+                    </div>
                   ))}
                 </div>
               </div>
