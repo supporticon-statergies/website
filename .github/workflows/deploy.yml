@@ -50,6 +50,7 @@ jobs:
       - name: Build
         env:
           VITE_BASE_PATH: ${{ steps.base.outputs.path }}
+          VITE_COOKIE_PREFERENCES_API_URL: ${{ secrets.VITE_COOKIE_PREFERENCES_API_URL }}
         run: npm run build
 
       - name: Remove CNAME for testing repository

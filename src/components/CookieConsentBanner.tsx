@@ -1,9 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { X } from "lucide-react";
 
 const COOKIE_CONSENT_KEY = "supporticon_cookie_consent";
 const COOKIE_VISITOR_KEY = "supporticon_cookie_visitor_id";
+const COOKIE_PREFERENCES_API_URL =
+  import.meta.env.VITE_COOKIE_PREFERENCES_API_URL ||
+  "/api/save-cookie-preferences";
 export const OPEN_COOKIE_SETTINGS_EVENT = "supporticon-open-cookie-settings";
 
 type CookiePreferences = {
@@ -26,9 +29,31 @@ const getVisitorId = () => {
   return visitorId;
 };
 
+const parsePreferences = (value: unknown): CookiePreferences | null => {
+  if (typeof value !== "object" || value === null) return null;
+
+  const saved = value as Record<string, unknown>;
+  if (
+    saved.essential !== true ||
+    typeof saved.functional !== "boolean" ||
+    typeof saved.analytics !== "boolean" ||
+    typeof saved.marketing !== "boolean"
+  ) {
+    return null;
+  }
+
+  return {
+    essential: true,
+    functional: saved.functional,
+    analytics: saved.analytics,
+    marketing: saved.marketing,
+  };
+};
+
 export const CookieConsentBanner = () => {
   const [visible, setVisible] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const preferencesChanged = useRef(false);
   const [preferences, setPreferences] = useState<CookiePreferences>({
     essential: true,
     functional: false,
@@ -37,49 +62,85 @@ export const CookieConsentBanner = () => {
   });
 
   useEffect(() => {
+    let active = true;
+    let hasLocalPreferences = false;
+    preferencesChanged.current = false;
     let savedPreferences: string | null = null;
 
     try {
       savedPreferences = localStorage.getItem(COOKIE_CONSENT_KEY);
     } catch {
       setVisible(true);
-      return;
     }
 
-    if (!savedPreferences) {
-      setVisible(true);
-      return;
-    }
-
-    try {
-      const saved = JSON.parse(savedPreferences);
-      if (typeof saved !== "object" || saved === null) {
+    if (savedPreferences) {
+      try {
+        const saved = parsePreferences(JSON.parse(savedPreferences));
+        if (saved) {
+          hasLocalPreferences = true;
+          setPreferences(saved);
+          setVisible(false);
+        } else {
+          setVisible(true);
+        }
+      } catch {
         setVisible(true);
-        return;
       }
-
-      setPreferences({
-        essential: true,
-        functional: saved.functional === true,
-        analytics: saved.analytics === true,
-        marketing: saved.marketing === true,
-      });
-      setVisible(false);
-    } catch {
+    } else {
       setVisible(true);
+    }
+
+    if (!hasLocalPreferences) {
+      try {
+        const visitorId = getVisitorId();
+        void fetch(
+          `${COOKIE_PREFERENCES_API_URL}?visitorId=${encodeURIComponent(visitorId)}`,
+          { headers: { Accept: "application/json" } },
+        )
+          .then((response) => {
+            if (!response.ok) {
+              throw new Error(`Cookie preference lookup failed: ${response.status}`);
+            }
+            return response.json();
+          })
+          .then((result: { success?: boolean; preferences?: unknown }) => {
+            if (
+              !active ||
+              preferencesChanged.current ||
+              result.success !== true ||
+              !result.preferences
+            ) {
+              return;
+            }
+
+            const saved = parsePreferences(result.preferences);
+            if (!saved) return;
+
+            setPreferences(saved);
+            setVisible(false);
+            localStorage.setItem(
+              COOKIE_CONSENT_KEY,
+              JSON.stringify({
+                ...saved,
+                updatedAt: new Date().toISOString(),
+              }),
+            );
+          })
+          .catch((error: unknown) => {
+            console.error("Could not load cookie preferences from the API:", error);
+          });
+      } catch (error) {
+        console.error("Could not read the cookie preference visitor ID:", error);
+      }
     }
 
     const openCookieSettings = () => {
+      preferencesChanged.current = true;
       try {
         const savedPreferences = localStorage.getItem(COOKIE_CONSENT_KEY);
         if (savedPreferences) {
-          const saved = JSON.parse(savedPreferences);
-          setPreferences({
-            essential: true,
-            functional: saved.functional === true,
-            analytics: saved.analytics === true,
-            marketing: saved.marketing === true,
-          });
+          const saved = parsePreferences(JSON.parse(savedPreferences));
+          if (saved) setPreferences(saved);
         }
       } catch {
         // Keep the default preferences if saved preferences cannot be read.
@@ -90,14 +151,17 @@ export const CookieConsentBanner = () => {
     };
 
     window.addEventListener(OPEN_COOKIE_SETTINGS_EVENT, openCookieSettings);
-    return () =>
+    return () => {
+      active = false;
       window.removeEventListener(
         OPEN_COOKIE_SETTINGS_EVENT,
         openCookieSettings,
       );
+    };
   }, []);
 
   const savePreferences = (nextPreferences: CookiePreferences) => {
+    preferencesChanged.current = true;
     let visitorId = "";
     try {
       visitorId = getVisitorId();
@@ -120,7 +184,7 @@ export const CookieConsentBanner = () => {
       setSettingsOpen(false);
       setVisible(false);
 
-      void fetch("/save-cookie-preferences.php", {
+      void fetch(COOKIE_PREFERENCES_API_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -134,8 +198,8 @@ export const CookieConsentBanner = () => {
           marketing: nextPreferences.marketing,
         }),
         keepalive: true,
-      }).catch(() => {
-        // The preference remains available in local storage for the visitor.
+      }).catch((error: unknown) => {
+        console.error("Could not save cookie preferences to the API:", error);
       });
     } catch {
       setVisible(true);
@@ -207,7 +271,10 @@ export const CookieConsentBanner = () => {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setSettingsOpen(true)}
+                  onClick={() => {
+                    preferencesChanged.current = true;
+                    setSettingsOpen(true);
+                  }}
                   className="min-h-11 rounded-lg border border-slate-300 px-4 text-sm font-semibold text-slate-700 transition-all hover:border-slate-950 hover:bg-slate-50"
                 >
                   Cookie settings
@@ -288,12 +355,13 @@ export const CookieConsentBanner = () => {
                 <input
                   type="checkbox"
                   checked={preferences.functional}
-                  onChange={(event) =>
+                  onChange={(event) => {
+                    preferencesChanged.current = true;
                     setPreferences((current) => ({
                       ...current,
                       functional: event.target.checked,
                     }))
-                  }
+                  }}
                   className="h-4 w-4 accent-primary"
                 />
               </label>
@@ -310,12 +378,13 @@ export const CookieConsentBanner = () => {
                 <input
                   type="checkbox"
                   checked={preferences.analytics}
-                  onChange={(event) =>
+                  onChange={(event) => {
+                    preferencesChanged.current = true;
                     setPreferences((current) => ({
                       ...current,
                       analytics: event.target.checked,
                     }))
-                  }
+                  }}
                   className="h-4 w-4 accent-primary"
                 />
               </label>
@@ -332,12 +401,13 @@ export const CookieConsentBanner = () => {
                 <input
                   type="checkbox"
                   checked={preferences.marketing}
-                  onChange={(event) =>
+                  onChange={(event) => {
+                    preferencesChanged.current = true;
                     setPreferences((current) => ({
                       ...current,
                       marketing: event.target.checked,
                     }))
-                  }
+                  }}
                   className="h-4 w-4 accent-primary"
                 />
               </label>
