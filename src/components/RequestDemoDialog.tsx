@@ -408,7 +408,7 @@ const RequestDemoDialog: React.FC<RequestDemoDialogProps> = ({
               <Input
                 id="demo-email"
                 type="email"
-                placeholder="you@company.com"
+                placeholder="abc@company.com"
                 autoComplete="work email"
                 className={cn(
                   "rounded-xl border-slate-200 focus:border-primary text-sm h-10 transition-colors",

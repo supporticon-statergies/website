@@ -31,7 +31,7 @@ export const HeroSection = () => {
     if (!isValid) {
       const err = !email.trim()
         ? "Please enter your work email address"
-        : "Please enter a valid work email address (e.g. you@company.com)";
+        : "Please enter a valid work email address (e.g. abc@company.com)";
       setEmailError(err);
       toast.error(err);
       inputRef.current?.focus();
@@ -47,7 +47,7 @@ export const HeroSection = () => {
   return (
     <section className="relative w-full bg-[#eaedf2] overflow-hidden">
       <div className="relative flex flex-col items-center text-center py-12 md:py-16 lg:py-20 px-6 sm:px-10 md:px-16 lg:px-20">
-        
+
         {/* Centered content */}
         <div className="w-full max-w-[1400px] z-10 flex flex-col items-center text-center">
           {/* Attractive badge — centered above heading */}
@@ -99,12 +99,11 @@ export const HeroSection = () => {
                     setEmail(e.target.value);
                     if (emailError) validateEmail(e.target.value);
                   }}
-                  placeholder="you@company.com"
-                  className={`w-full p-4 rounded-xl text-[16px] bg-white text-[#10284a] border outline-none transition-all ${
-                    emailError
-                      ? "border-red-400 focus:ring-2 focus:ring-red-300/40"
-                      : "border-[#e3e9ee] focus:border-[#3fae2a] focus:ring-2 focus:ring-[#3fae2a]/20"
-                  }`}
+                  placeholder="abc@company.com"
+                  className={`w-full p-4 rounded-xl text-[16px] bg-white text-[#10284a] border outline-none transition-all ${emailError
+                    ? "border-red-400 focus:ring-2 focus:ring-red-300/40"
+                    : "border-[#e3e9ee] focus:border-[#3fae2a] focus:ring-2 focus:ring-[#3fae2a]/20"
+                    }`}
                 />
                 {emailError && (
                   <span className="absolute -bottom-5 left-1 text-[11px] font-semibold text-red-600 bg-white/95 px-1.5 py-0.5 rounded shadow-sm border border-red-200">

@@ -25,14 +25,6 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { useScrollToTop } from "@/hooks/use-scroll-to-top";
 import { AmbientAccent } from "@/components/PageVisuals";
 import { motion, AnimatePresence } from "framer-motion";
-import walletAnimation from "@/assets/wallet-animation.lottie";
-
-const LazyDotLottiePlayer = lazy(() =>
-  import("@dotlottie/react-player").then((module) => ({
-    default: module.DotLottiePlayer,
-  }))
-);
-
 const RequestDemoDialog = lazy(() => import("@/components/RequestDemoDialog"));
 
 const pricingFaqs = [
@@ -120,51 +112,10 @@ export default function Pricing() {
         </Suspense>
       )}
 
-      {/* Hero Header */}
+      {/* Product selection */}
       <section className="container mx-auto px-4 pt-8 md:pt-12 pb-6 md:pb-10">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            className="text-center md:text-left"
-          >
-            <div className="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold px-4 py-1.5 rounded-full mb-6 shadow-sm">
-              <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
-              Simple · Transparent · Flexible
-            </div>
-            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold text-slate-900 mb-5 leading-tight">
-              Pay only for what&nbsp;
-              <span className="bg-gradient-to-r from-emerald-600 to-blue-600 bg-clip-text text-transparent">
-                you use
-              </span>
-            </h1>
-            <p className="text-base md:text-lg text-slate-600 max-w-xl mx-auto md:mx-0 leading-relaxed font-medium">
-              No hidden fees. Transparent, straightforward pricing with everything your team needs to scale automated support.
-            </p>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-            className="flex justify-center md:justify-end"
-          >
-            <div className="w-full max-w-[480px] lg:max-w-[520px] aspect-square flex items-center justify-center">
-              <Suspense fallback={<div className="w-full h-full bg-emerald-50/50 rounded-2xl animate-pulse" />}>
-                <LazyDotLottiePlayer
-                  src={walletAnimation}
-                  autoplay
-                  loop
-                  className="w-full h-full scale-115 origin-center"
-                />
-              </Suspense>
-            </div>
-          </motion.div>
-        </div>
-
         {/* Product Selector Tabs */}
-        <div className="max-w-xl mx-auto mt-10 mb-12">
+        <div className="max-w-xl mx-auto mb-12">
           <div className="text-center mb-4">
             <span className="text-xs font-bold tracking-widest text-slate-400 uppercase">
               Select Product
