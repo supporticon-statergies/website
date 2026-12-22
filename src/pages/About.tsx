@@ -22,7 +22,7 @@ interface TeamMember {
   name: string;
   role: string;
   badge?: string;
-  linkedin: string;
+  linkedin?: string;
 }
 
 const devTeam: TeamMember[] = [
@@ -46,9 +46,14 @@ const devTeam: TeamMember[] = [
     role: "UI/UX Developer",
     linkedin: "mehashree-r-05b4442bb",
   },
+  {
+    name: "Jagadeeshwaran",
+    role: "AI Engineer",
+    linkedin: "https://www.linkedin.com/in/supporticon-gowthami/",
+  },
 ];
 
-const TeamCard = ({ dev }: { dev: TeamMember }) => {
+const TeamCard = ({ dev, className = "" }: { dev: TeamMember; className?: string }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
@@ -102,7 +107,7 @@ const TeamCard = ({ dev }: { dev: TeamMember }) => {
   };
 
   return (
-    <StaggerItem className="relative z-10 flex w-full">
+    <StaggerItem className={`relative z-10 flex w-full ${className}`}>
       {/* Outer glow wrapper — positioned outside framer-motion stacking context */}
       <div className="relative w-full">
         {/* External glow — static gradient */}
@@ -220,7 +225,7 @@ const TeamCard = ({ dev }: { dev: TeamMember }) => {
             </div>
 
             {/* Footer row containing link & social icons */}
-            <div className="border-t border-slate-100/50 pt-4 flex items-center justify-between w-full mt-4">
+            {dev.linkedin && <div className="border-t border-slate-100/50 pt-4 flex items-center justify-between w-full mt-4">
               <a
                 href={getLinkedinUrl(dev.linkedin)}
                 target="_blank"
@@ -250,7 +255,7 @@ const TeamCard = ({ dev }: { dev: TeamMember }) => {
                   <Linkedin className="w-3.5 h-3.5" />
                 </a>
               </div>
-            </div>
+            </div>}
           </div>
           </div>{/* end card body */}
         </div>{/* end main card shell */}
@@ -486,8 +491,12 @@ const About = () => {
           </div>
 
           <StaggerContainer className="relative z-10 mx-auto grid max-w-5xl grid-cols-1 gap-8 md:grid-cols-2">
-            {devTeam.map((dev) => (
-              <TeamCard key={dev.name} dev={dev} />
+            {devTeam.map((dev, index) => (
+              <TeamCard
+                key={dev.name}
+                dev={dev}
+                className={index === devTeam.length - 1 ? "md:col-span-2 md:w-[calc(50%_-_1rem)] md:justify-self-center" : ""}
+              />
             ))}
           </StaggerContainer>
         </div>

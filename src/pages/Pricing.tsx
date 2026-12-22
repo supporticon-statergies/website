@@ -188,11 +188,7 @@ export default function Pricing() {
               </div>
 
               {/* Key Highlights Pill Grid */}
-              <div className="grid grid-cols-2 gap-2 border border-slate-200 rounded-xl p-3 mb-6 bg-slate-50 text-center">
-                <div className="border-r border-slate-200 pr-2">
-                  <div className="text-base font-bold text-slate-900">1 Member</div>
-                  <div className="text-[11px] text-slate-500">Included</div>
-                </div>
+              <div className="grid grid-cols-1 gap-2 border border-slate-200 rounded-xl p-3 mb-6 bg-slate-50 text-center">
                 <div>
                   <div className="text-base font-bold text-slate-900">300 Convs</div>
                   <div className="text-[11px] text-slate-500">~12K messages/mo</div>
@@ -263,11 +259,7 @@ export default function Pricing() {
               </div>
 
               {/* Key Highlights Pill Grid */}
-              <div className="grid grid-cols-2 gap-2 border border-emerald-200 rounded-xl p-3 mb-6 bg-emerald-50/40 text-center">
-                <div className="border-r border-emerald-200 pr-2">
-                  <div className="text-base font-bold text-slate-900">3 Members</div>
-                  <div className="text-[11px] text-slate-500">Extra for €30/mo</div>
-                </div>
+              <div className="grid grid-cols-1 gap-2 border border-emerald-200 rounded-xl p-3 mb-6 bg-emerald-50/40 text-center">
                 <div>
                   <div className="text-base font-bold text-slate-900">2,000 Convs</div>
                   <div className="text-[11px] text-slate-500">~80K messages/mo</div>

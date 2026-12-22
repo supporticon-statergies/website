@@ -44,7 +44,7 @@ export const SiteFooter = () => {
                 { 
                   icon: Linkedin, 
                   label: "LinkedIn", 
-                  href: "https://www.linkedin.com/company/106249765/admin/?lipi=urn%3Ali%3Apage%3Ad_flagship3_feed%3BGfhHwxNXTL%2Buq%2BfN3HFQjQ%3D%3D" 
+                  href: "https://www.linkedin.com/company/supporticon-strategies-private-limited/"
                 },
                 { 
                   icon: Instagram, 
