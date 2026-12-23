@@ -49,7 +49,7 @@ const devTeam: TeamMember[] = [
   {
     name: "Jagadeeshwaran",
     role: "AI Engineer",
-    linkedin: "https://www.linkedin.com/in/supporticon-gowthami/",
+    linkedin: "https://www.linkedin.com/in/jagadeeshwaran-t-3874012b7",
   },
 ];
 
